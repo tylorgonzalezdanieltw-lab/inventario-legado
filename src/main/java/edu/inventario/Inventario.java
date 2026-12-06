@@ -13,12 +13,7 @@ public class Inventario {
         List<Map<String, Object>> lista = new ArrayList<>();
         for (Map<String, Object> d : datos) {
             int cantidad = ((Number) d.get("cantidad")).intValue();
-            String alerta;
-            if (cantidad < 5) {
-                alerta = "Bajo stock";
-            } else {
-                alerta = "OK";
-            }
+            String alerta = Dominio.clasificarStock(cantidad);
             Map<String, Object> item = new LinkedHashMap<>();
             item.put("id", d.get("id"));
             item.put("nombre", d.get("nombre"));

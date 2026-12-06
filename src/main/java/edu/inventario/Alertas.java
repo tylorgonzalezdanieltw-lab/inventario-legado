@@ -12,7 +12,7 @@ public class Alertas {
         List<String> lista = new ArrayList<>();
         for (Map<String, Object> d : datos) {
             int cantidad = ((Number) d.get("cantidad")).intValue();
-            if (cantidad < 5) {
+            if (Dominio.esBajoStock(cantidad)) {
                 lista.add("ALERTA: " + d.get("nombre") + " tiene solo " + d.get("cantidad") + " unidades");
             }
         }

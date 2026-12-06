@@ -18,12 +18,7 @@ public class Exportacion {
         List<String> lista = new ArrayList<>();
         for (Map<String, Object> d : datos) {
             int cantidad = ((Number) d.get("cantidad")).intValue();
-            String estado;
-            if (cantidad < 5) {
-                estado = "Bajo stock";
-            } else {
-                estado = "OK";
-            }
+            String estado = Dominio.clasificarStock(cantidad);
             lista.add(d.get("id") + "," + d.get("nombre") + "," + d.get("cantidad") + "," + estado);
         }
         try (BufferedWriter archivo = Files.newBufferedWriter(Path.of(ruta), StandardCharsets.UTF_8)) {
