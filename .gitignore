@@ -1,0 +1,10 @@
+target/
+lib/
+data/*.db
+logs/
+salida/
+metricas_*.json
+.idea/
+.vscode/
+*.iml
+*.class

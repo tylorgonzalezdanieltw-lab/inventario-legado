@@ -1,0 +1,21 @@
+package edu.inventario;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+public class Reportes {
+
+    public static List<String> reporteBajoStock() {
+        Conexion conexion = Db.conectarDb();
+        List<Map<String, Object>> datos = conexion.query("SELECT * FROM productos");
+        List<String> lista = new ArrayList<>();
+        for (Map<String, Object> d : datos) {
+            int cantidad = ((Number) d.get("cantidad")).intValue();
+            if (cantidad < 5) {
+                lista.add(d.get("nombre") + " (" + d.get("cantidad") + " uds)");
+            }
+        }
+        return lista;
+    }
+}
