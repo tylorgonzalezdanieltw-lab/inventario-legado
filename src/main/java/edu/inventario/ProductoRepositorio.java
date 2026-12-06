@@ -18,6 +18,7 @@ public class ProductoRepositorio {
         this.fabricaConexion = fabricaConexion;
     }
 
+    /** Devuelve id, nombre y cantidad de todos los productos. */
     public List<Producto> listarParaInventario() {
         try (Conexion conexion = fabricaConexion.get()) {
             return conexion.query("SELECT " + COLUMNAS_INVENTARIO + " FROM productos").stream()

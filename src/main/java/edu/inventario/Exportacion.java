@@ -8,8 +8,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+/** Exportación de inventario. */
 public class Exportacion {
 
+    /** Escribe el inventario completo en un CSV y devuelve la cantidad de filas. */
     public static int exportarCsv(String ruta) {
         List<ItemInventario> inventario = new InventarioService().obtenerInventario();
         try (BufferedWriter archivo = Files.newBufferedWriter(Path.of(ruta), StandardCharsets.UTF_8)) {
