@@ -8,17 +8,14 @@ import java.util.Map;
 public class Inventario {
 
     public static List<Map<String, Object>> obtenerInventario() {
-        Conexion conexion = Db.conectarDb();
-        List<Map<String, Object>> datos = conexion.query("SELECT * FROM productos");
+        List<Producto> productos = new ProductoRepositorio().listarParaInventario();
         List<Map<String, Object>> lista = new ArrayList<>();
-        for (Map<String, Object> d : datos) {
-            int cantidad = ((Number) d.get("cantidad")).intValue();
-            String alerta = Dominio.clasificarStock(cantidad);
+        for (Producto p : productos) {
             Map<String, Object> item = new LinkedHashMap<>();
-            item.put("id", d.get("id"));
-            item.put("nombre", d.get("nombre"));
-            item.put("cantidad", d.get("cantidad"));
-            item.put("estado", alerta);
+            item.put("id", p.id());
+            item.put("nombre", p.nombre());
+            item.put("cantidad", p.cantidad());
+            item.put("estado", Dominio.clasificarStock(p.cantidad()));
             lista.add(item);
         }
         return lista;
