@@ -1,21 +1,13 @@
 package edu.inventario;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Reportes {
 
     public static List<String> reporteBajoStock() {
-        Conexion conexion = Db.conectarDb();
-        List<Map<String, Object>> datos = conexion.query("SELECT * FROM productos");
-        List<String> lista = new ArrayList<>();
-        for (Map<String, Object> d : datos) {
-            int cantidad = ((Number) d.get("cantidad")).intValue();
-            if (Dominio.esBajoStock(cantidad)) {
-                lista.add(d.get("nombre") + " (" + d.get("cantidad") + " uds)");
-            }
-        }
-        return lista;
+        return new InventarioService().productosBajoStock().stream()
+                .map(p -> p.nombre() + " (" + p.cantidad() + " uds)")
+                .collect(Collectors.toList());
     }
 }
