@@ -1,21 +1,15 @@
 package edu.inventario;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.stream.Collectors;
 
+/** Alertas de inventario. */
 public class Alertas {
 
+    /** Genera un mensaje de alerta por cada producto con bajo stock. */
     public static List<String> generarAlertas() {
-        Conexion conexion = Db.conectarDb();
-        List<Map<String, Object>> datos = conexion.query("SELECT * FROM productos");
-        List<String> lista = new ArrayList<>();
-        for (Map<String, Object> d : datos) {
-            int cantidad = ((Number) d.get("cantidad")).intValue();
-            if (cantidad < 5) {
-                lista.add("ALERTA: " + d.get("nombre") + " tiene solo " + d.get("cantidad") + " unidades");
-            }
-        }
-        return lista;
+        return new InventarioService().productosBajoStock().stream()
+                .map(p -> "ALERTA: " + p.nombre() + " tiene solo " + p.cantidad() + " unidades")
+                .collect(Collectors.toList());
     }
 }
