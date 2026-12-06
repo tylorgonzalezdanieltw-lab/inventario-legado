@@ -1,23 +1,15 @@
 package edu.inventario;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
+/** Fachada de compatibilidad: conserva la función pública obtenerInventario() del módulo legado. */
 public class Inventario {
 
     public static List<Map<String, Object>> obtenerInventario() {
-        List<Producto> productos = new ProductoRepositorio().listarParaInventario();
-        List<Map<String, Object>> lista = new ArrayList<>();
-        for (Producto p : productos) {
-            Map<String, Object> item = new LinkedHashMap<>();
-            item.put("id", p.id());
-            item.put("nombre", p.nombre());
-            item.put("cantidad", p.cantidad());
-            item.put("estado", Dominio.clasificarStock(p.cantidad()));
-            lista.add(item);
-        }
-        return lista;
+        return new InventarioService().obtenerInventario().stream()
+                .map(ItemInventario::comoMapa)
+                .collect(Collectors.toList());
     }
 }
