@@ -124,7 +124,7 @@ public class Tareas {
     }
 
     static void compilar(Path fuentes, Path salida, String cp) throws IOException {
-        List<String> args = new ArrayList<>(List.of("-d", salida.toString(), "-cp", cp, "-encoding", "UTF-8",
+        List<String> args = new ArrayList<>(List.of("-d", salida.toString(), "-cp", cp, "-encoding", "UTF-8", "--release", "17",
                 "-Xlint:none"));
         try (Stream<Path> s = Files.walk(fuentes)) {
             s.filter(p -> p.toString().endsWith(".java")).forEach(p -> args.add(p.toString()));
